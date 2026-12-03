@@ -13,8 +13,8 @@ const end = `url(#${arrow})`;
 <svg class="diagram" viewBox="0 0 480 376" role="img" aria-labelledby={`${id}-title ${id}-desc`}>
   <title id={`${id}-title`}>Signal path of the LoRa ground station</title>
   <desc id={`${id}-desc`}>
-    A satellite in low Earth orbit transmits LoRa packets in the 868 MHz band. A quarter-wave
-    ground plane antenna for 869.5 MHz receives them, a short cable keeps loss below 0.5 dB, and a
+    A satellite in low Earth orbit transmits LoRa packets in the 868&nbsp;MHz band. A quarter-wave
+    ground plane antenna for 869.5&nbsp;MHz receives them, a short cable keeps loss below 0.5&nbsp;dB, and a
     Heltec WiFi LoRa 32 V3 board with an ESP32-S3 and an SX1262 radio decodes them and reports to
     the TinyGS network.
   </desc>
@@ -29,14 +29,14 @@ const end = `url(#${arrow})`;
   <text x="240" y="60" class="note">e.g. ConnectaIoT, KOSAR</text>
 
   <line x1="240" y1="72" x2="240" y2="110" class="wire" marker-end={end}></line>
-  <text x="252" y="96" class="edge-label">LoRa · 868 MHz band</text>
+  <text x="252" y="96" class="edge-label">LoRa · 868&nbsp;MHz band</text>
 
   <rect x="90" y="112" width="300" height="56" rx="3" class="box key"></rect>
   <text x="240" y="136">Antenna</text>
-  <text x="240" y="156" class="note">¼λ ground plane · 869.5 MHz · ≈ 50 Ω</text>
+  <text x="240" y="156" class="note">¼λ ground plane · 869.5&nbsp;MHz · ≈ 50&nbsp;Ω</text>
 
   <line x1="240" y1="168" x2="240" y2="206" class="wire" marker-end={end}></line>
-  <text x="252" y="192" class="edge-label">cable loss &lt; 0.5 dB</text>
+  <text x="252" y="192" class="edge-label">cable loss &lt; 0.5&nbsp;dB</text>
 
   <rect x="90" y="208" width="300" height="56" rx="3" class="box"></rect>
   <text x="240" y="232">Heltec WiFi LoRa 32 V3</text>

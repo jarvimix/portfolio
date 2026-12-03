@@ -44,6 +44,8 @@ about, contact. A sticky menu jumps to the sections. There are no sub-pages.
 6. Ongoing work uses the present tense ("Building"); finished work the past ("Built").
 7. No placeholders such as `[x]` on the page: say what is in progress instead.
 8. Long write-ups belong in future Notes articles; the page keeps one sentence, three points and the result.
+9. A number and its unit never break across lines: write `868\u00a0MHz` in Markdown and TS strings
+   (double-quoted in YAML) and `868&nbsp;MHz` in Astro markup.
 
 ## Publishing
 

@@ -13,7 +13,7 @@ built:
   - "A memory bus where RAM, ROM and memory-mapped I/O share one address space, with a simulated temperature sensor read the way real flight software talks to hardware."
   - "A deterministic cooperative scheduler, modelled on NASA's cFS and JPL's F Prime, so the same input always gives the same result and every fault can be reproduced."
 results:
-  - { value: "133", label: "automated tests, all run in under 0.1 s" }
+  - { value: "133", label: "automated tests, all run in under 0.1\u00a0s" }
   - { value: "95%", label: "line coverage (92% of branches)" }
   - { value: "2.2×", label: "more test code than program code" }
   - { value: "8", label: "design decisions recorded as ADRs" }

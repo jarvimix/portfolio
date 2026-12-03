@@ -11,11 +11,11 @@ builtLabel: What I did
 built:
   - "Designed a bone-focused mask with intensity thresholding and morphological operations, so the registration follows bone instead of surrounding tissue."
   - "Ran an ablation study: 8 preprocessing setups × 10 validation pairs = 80 registrations, judged by overlap (Dice), boundary error (HD95) and folding."
-  - "Built on the team's pipeline, which prepares 61 scans from a 29 GB public data set (ToothFairy3) with fixed train, validation and test splits."
+  - "Built on the team's pipeline, which prepares 61 scans from a 29\u00a0GB public data set (ToothFairy3) with fixed train, validation and test splits."
 results:
   - { value: "0.71 → 0.77", label: "Dice overlap" }
-  - { value: "5.1 → 3.6 mm", label: "boundary error (HD95)" }
+  - { value: "5.1 → 3.6\u00a0mm", label: "boundary error (HD95)" }
   - { value: "0.94% → 0.15%", label: "folded voxels" }
-  - { value: "66 → 17 s", label: "per scan pair, 3.5× faster" }
+  - { value: "66 → 17\u00a0s", label: "per scan pair, 3.5× faster" }
 resultsNote: "Validation set, 10 scan pairs. Final test-set numbers are next."
 ---
