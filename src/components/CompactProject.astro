@@ -1,0 +1,75 @@
+---
+// Compact project: title, two or three lines and the result.
+import type { CollectionEntry } from 'astro:content';
+import Tags from './Tags.astro';
+import { shortPeriod } from '../lib/url';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const d = project.data;
+const titleId = `${project.id}-title`;
+---
+
+<article class="compact" id={project.id} aria-labelledby={titleId}>
+  <p class="meta">{shortPeriod(d.period)}</p>
+  <h3 id={titleId}>{d.title}</h3>
+  <p class="role">{d.role}</p>
+  {d.brief && <p class="brief">{d.brief}</p>}
+  {d.result && (
+    <p class="result">
+      <span class="label">Result</span>
+      {d.result}
+    </p>
+  )}
+  <Tags tags={d.tools} label={`${d.title}: tools`} />
+</article>
+
+<style>
+  .compact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.25rem 1.35rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    scroll-margin-top: 4rem;
+  }
+
+  .meta {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .role {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+
+  .brief {
+    margin: 0.25rem 0 0;
+    flex: 1;
+  }
+
+  .result {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin: 0;
+    padding: 0.7rem 0.85rem;
+    border-left: 3px solid var(--accent);
+    background: var(--bg);
+    font-size: 0.9375rem;
+  }
+</style>
