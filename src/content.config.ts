@@ -29,10 +29,27 @@ const projects = defineCollection({
     code: z.object({ label: z.string(), href: z.url() }).optional(),
     codeNote: z.string().optional(),
     /** Built-in figure (inline SVG component), see src/components/figures. */
-    figure: z.enum(['obc-architecture']).optional(),
+    figure: z.enum(['obc-architecture', 'ground-station', 'cbct']).optional(),
     figureCaption: z.string().optional(),
     /** Typographic card cover when there is no figure or photo yet. */
     cover: z.string().optional(),
+
+    // One-page layout. Featured projects use problem/built/results/next;
+    // compact ones use brief/result.
+    /** The problem in one sentence. */
+    problem: z.string().optional(),
+    /** Three short points: what I built. */
+    built: z.array(z.string()).optional(),
+    /** Result row: number or short fact, and what it means. */
+    results: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
+    /** One line under the result row, e.g. when results are still pending. */
+    resultsNote: z.string().optional(),
+    /** What's next, a few short points. */
+    next: z.array(z.string()).optional(),
+    /** Compact projects: two or three lines. */
+    brief: z.string().optional(),
+    /** Compact projects: the result in one line. */
+    result: z.string().optional(),
   }),
 });
 

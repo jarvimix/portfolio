@@ -1,10 +1,11 @@
 ---
 // Card cover: the project's figure if it has one, otherwise a calm typographic
 // cover on a faint grid (no empty grey boxes while photos are pending).
+import type { CollectionEntry } from 'astro:content';
 import ObcArchitecture from './figures/ObcArchitecture.astro';
 
 interface Props {
-  figure?: 'obc-architecture';
+  figure?: CollectionEntry<'projects'>['data']['figure'];
   cover?: string;
   id: string;
 }
