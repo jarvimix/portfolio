@@ -80,6 +80,12 @@ const titleId = `${project.id}-title`;
     scroll-margin-top: 4rem;
   }
 
+  /* The section heading above already draws a rule. */
+  .feature:first-of-type {
+    border-top: 0;
+    padding-top: 1.5rem;
+  }
+
   @media (min-width: 60rem) {
     .feature {
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
