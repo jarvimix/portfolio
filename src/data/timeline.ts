@@ -31,7 +31,7 @@ export const timeline: TimelineItem[] = [
     period: 'Nov 2024 – Jun 2025',
     title: 'Finnish Defence Forces',
     kind: 'Experience',
-    text: 'Military service as a reserve officer. Led a 50-person command post platoon, which an external evaluator rated 4.5/5 in the final field exercise.',
+    text: 'Military service, trained as a reserve officer. Led a 50-person command post platoon, which an external evaluator rated 4.5/5 in the final field exercise.',
   },
   {
     period: '2021 – present',
