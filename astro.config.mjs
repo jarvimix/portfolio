@@ -11,5 +11,5 @@ const pagesUrl = process.env.CI_PAGES_URL ? new URL(process.env.CI_PAGES_URL) : 
 export default defineConfig({
   site: pagesUrl?.origin ?? 'https://jarvimix.gitlab.io',
   base: pagesUrl?.pathname ?? '/',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/404/') })],
 });
