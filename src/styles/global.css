@@ -289,3 +289,77 @@ td {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Diagrams (inline SVG, follow the theme) ---------- */
+
+.diagram {
+  width: 100%;
+  height: auto;
+  font-family: var(--mono);
+}
+
+.diagram .box {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-width: 1.25;
+}
+
+.diagram .box.key {
+  stroke: var(--accent);
+  stroke-width: 1.75;
+}
+
+.diagram .box.group {
+  fill: var(--bg);
+}
+
+.diagram .box.artifact {
+  stroke-dasharray: 4 3;
+}
+
+.diagram .wire {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.25;
+}
+
+.diagram .head {
+  fill: var(--muted);
+}
+
+.diagram text {
+  fill: var(--text);
+  text-anchor: middle;
+  font-size: 14px;
+}
+
+.diagram .group-label {
+  text-anchor: start;
+  font-size: 12px;
+  fill: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.diagram .muted {
+  fill: var(--muted);
+}
+
+.diagram .note {
+  font-family: var(--sans);
+  font-size: 12px;
+  fill: var(--muted);
+}
+
+.diagram .edge-label {
+  font-family: var(--sans);
+  font-size: 12px;
+  fill: var(--muted);
+  text-anchor: start;
+}
+
+.diagram .tag {
+  font-size: 11px;
+  fill: var(--accent);
+  text-anchor: start;
+  letter-spacing: 0.04em;
+}
