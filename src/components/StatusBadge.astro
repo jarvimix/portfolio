@@ -1,0 +1,44 @@
+---
+interface Props {
+  status: 'in-progress' | 'completed';
+}
+
+const { status } = Astro.props;
+const text = status === 'completed' ? 'Completed' : 'In progress';
+---
+
+<span class:list={['badge', status]}>{text}</span>
+
+<style>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .badge::before {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .in-progress {
+    color: var(--progress);
+    background: var(--progress-soft);
+  }
+
+  .completed {
+    color: var(--done);
+    background: var(--done-soft);
+  }
+</style>
