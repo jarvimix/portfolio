@@ -1,0 +1,51 @@
+---
+// Signal path of the LoRa ground station (Sisalto.md, Projekti 2).
+// Facts: 03_Projektit.md (board, radio, antenna, cable loss).
+interface Props {
+  id?: string;
+}
+
+const { id = 'gs' } = Astro.props;
+const arrow = `${id}-arrow`;
+const end = `url(#${arrow})`;
+---
+
+<svg class="diagram" viewBox="0 0 480 376" role="img" aria-labelledby={`${id}-title ${id}-desc`}>
+  <title id={`${id}-title`}>Signal path of the LoRa ground station</title>
+  <desc id={`${id}-desc`}>
+    A satellite in low Earth orbit transmits LoRa packets in the 868 MHz band. A quarter-wave
+    ground plane antenna for 869.5 MHz receives them, a short cable keeps loss below 0.5 dB, and a
+    Heltec WiFi LoRa 32 V3 board with an ESP32-S3 and an SX1262 radio decodes them and reports to
+    the TinyGS network.
+  </desc>
+  <defs>
+    <marker id={arrow} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" class="head"></path>
+    </marker>
+  </defs>
+
+  <rect x="90" y="16" width="300" height="56" rx="3" class="box"></rect>
+  <text x="240" y="40">Satellite in LEO</text>
+  <text x="240" y="60" class="note">e.g. ConnectaIoT, KOSAR</text>
+
+  <line x1="240" y1="72" x2="240" y2="110" class="wire" marker-end={end}></line>
+  <text x="252" y="96" class="edge-label">LoRa · 868 MHz band</text>
+
+  <rect x="90" y="112" width="300" height="56" rx="3" class="box key"></rect>
+  <text x="240" y="136">Antenna</text>
+  <text x="240" y="156" class="note">¼λ ground plane · 869.5 MHz · ≈ 50 Ω</text>
+
+  <line x1="240" y1="168" x2="240" y2="206" class="wire" marker-end={end}></line>
+  <text x="252" y="192" class="edge-label">cable loss &lt; 0.5 dB</text>
+
+  <rect x="90" y="208" width="300" height="56" rx="3" class="box"></rect>
+  <text x="240" y="232">Heltec WiFi LoRa 32 V3</text>
+  <text x="240" y="252" class="note">ESP32-S3 + SX1262 radio</text>
+
+  <line x1="240" y1="264" x2="240" y2="302" class="wire" marker-end={end}></line>
+  <text x="252" y="288" class="edge-label">received packets</text>
+
+  <rect x="90" y="304" width="300" height="56" rx="3" class="box"></rect>
+  <text x="240" y="328">TinyGS</text>
+  <text x="240" y="348" class="note">open community ground-station network</text>
+</svg>
