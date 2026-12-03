@@ -5,7 +5,7 @@ import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import '../styles/global.css';
 import { site } from '../site';
-import { url, hasCv } from '../lib/url';
+import { url } from '../lib/url';
 
 interface Props {
   /** Page title; the site name is appended unless this is the full title. */
@@ -17,11 +17,13 @@ const { title, description = site.description } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(url('/og.png'), Astro.site);
-const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
 
+// Anchor links into the one-page layout; from other pages (404) they lead home.
 const nav = [
-  { href: '/projects/', label: 'Projects' },
-  { href: '/about/', label: 'About' },
+  { href: '/#projects', label: 'Projects' },
+  { href: '/#experience', label: 'Experience' },
+  { href: '/#about', label: 'About' },
+  { href: '/#contact', label: 'Contact' },
 ];
 ---
 
@@ -61,20 +63,10 @@ const nav = [
             {
               nav.map((item) => (
                 <li>
-                  <a
-                    href={url(item.href)}
-                    aria-current={path.startsWith(item.href) ? 'page' : undefined}
-                  >
-                    {item.label}
-                  </a>
+                  <a href={url(item.href)}>{item.label}</a>
                 </li>
               ))
             }
-            {hasCv && (
-              <li>
-                <a href={url('/cv.pdf')}>CV</a>
-              </li>
-            )}
           </ul>
         </nav>
       </div>
@@ -94,7 +86,12 @@ const nav = [
 </html>
 
 <style>
+  /* Stays at the top while the page scrolls. */
   .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
 
@@ -116,9 +113,16 @@ const nav = [
     text-decoration: none;
   }
 
+  /* Phones: the name is already the page heading, so the bar keeps only the links. */
+  @media (max-width: 33.99rem) {
+    .brand {
+      display: none;
+    }
+  }
+
   nav ul {
     display: flex;
-    gap: 1.25rem;
+    gap: clamp(0.9rem, 3.5vw, 1.5rem);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -136,8 +140,7 @@ const nav = [
     padding: 0.25rem 0;
   }
 
-  nav a:hover,
-  nav a[aria-current='page'] {
+  nav a:hover {
     color: var(--text);
     text-decoration: underline;
     text-decoration-color: var(--accent);
