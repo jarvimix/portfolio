@@ -1,0 +1,153 @@
+---
+// Full-width project section: text on the left, diagram on the right.
+import type { CollectionEntry } from 'astro:content';
+import Figure from './figures/Figure.astro';
+import ResultRow from './ResultRow.astro';
+import Tags from './Tags.astro';
+import { shortPeriod } from '../lib/url';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const d = project.data;
+const titleId = `${project.id}-title`;
+---
+
+<article class="feature" id={project.id} aria-labelledby={titleId}>
+  <div class="text">
+    <p class="meta">{shortPeriod(d.period)}</p>
+    <h3 id={titleId}>{d.title}</h3>
+    <p class="role">{d.role}</p>
+
+    {d.problem && (
+      <>
+        <h4 class="label">The problem</h4>
+        <p class="problem">{d.problem}</p>
+      </>
+    )}
+
+    {d.built && (
+      <>
+        <h4 class="label">{d.builtLabel}</h4>
+        <ul class="points">
+          {d.built.map((point) => <li>{point}</li>)}
+        </ul>
+      </>
+    )}
+
+    {d.results && (
+      <>
+        <h4 class="label">Results</h4>
+        <ResultRow results={d.results} label={`${d.title}: results`} />
+        {d.resultsNote && <p class="note">{d.resultsNote}</p>}
+      </>
+    )}
+
+    {d.next && (
+      <>
+        <h4 class="label">What's next</h4>
+        <ul class="points">
+          {d.next.map((point) => <li>{point}</li>)}
+        </ul>
+      </>
+    )}
+
+    <p class="code">
+      <span class="label">Code</span>
+      {d.code ? <a href={d.code.href}>{d.code.label}</a> : <span>{d.codeNote ?? 'Not public'}</span>}
+    </p>
+    <Tags tags={d.tools} label={`${d.title}: tools`} />
+  </div>
+
+  {d.figure && (
+    <figure class="figure">
+      <Figure name={d.figure} />
+    </figure>
+  )}
+</article>
+
+<style>
+  .feature {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 4rem;
+  }
+
+  @media (min-width: 60rem) {
+    .feature {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* The diagram stays in view while the text scrolls past it. */
+    .figure {
+      position: sticky;
+      top: 5rem;
+    }
+  }
+
+  .meta {
+    margin: 0 0 0.35rem;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  h3 {
+    margin: 0;
+    font-size: clamp(1.375rem, 3vw, 1.625rem);
+  }
+
+  .role {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+  }
+
+  h4.label {
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  .problem {
+    font-size: 1.125rem;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .points {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+
+  .note {
+    margin: 0.6rem 0 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+
+  .code {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    margin: 1.5rem 0 0.75rem;
+    font-size: 0.9375rem;
+  }
+
+  .figure {
+    margin: 0;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+</style>
