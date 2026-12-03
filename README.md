@@ -47,5 +47,5 @@ about, contact. A sticky menu jumps to the sections. There are no sub-pages.
 ## Publishing
 
 `.gitlab-ci.yml` builds on merge requests and publishes `dist/` to GitLab Pages from the default
-branch. The base path is read from `CI_PAGES_URL`, so the site works under
-`jarvimix.gitlab.io/portfolio/` and later under a custom domain without code changes.
+branch. The site is served from the root of https://mirojarvinen.com (`site` in
+`astro.config.mjs`); point the domain to GitLab Pages in the project's Pages settings.
