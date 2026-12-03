@@ -1,0 +1,183 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+import { url, hasCv } from '../lib/url';
+
+// Skills, each pointing to the work that shows it (no skill bars).
+// DRAFT: new copy, check against 03_Projektit.md "Taidot" before publishing.
+const skills: { skill: string; evidence: { label: string; href?: string }[] }[] = [
+  {
+    skill: 'C#, test-first development, xUnit, design records',
+    evidence: [{ label: 'CubeSat OBC simulator', href: '/projects/obc/' }],
+  },
+  {
+    skill: 'Assembly and computer architecture',
+    evidence: [
+      { label: 'CubeSat OBC simulator', href: '/projects/obc/' },
+      { label: 'Hack assembler', href: '/projects/#coursework' },
+    ],
+  },
+  {
+    skill: 'ESP32, LoRa, antenna design, RF measurement',
+    evidence: [{ label: 'LoRa ground station', href: '/projects/ground-station/' }],
+  },
+  {
+    skill: 'Python, SimpleITK, NumPy, PyTorch',
+    evidence: [
+      { label: 'CBCT image registration', href: '/projects/cbct/' },
+      { label: 'CNN classifier', href: '/projects/#coursework' },
+    ],
+  },
+  {
+    skill: 'Java, Spring Boot, JavaFX, PostgreSQL, debugging',
+    evidence: [{ label: 'Sports analytics platform', href: '/projects/sports-analytics/' }],
+  },
+  {
+    skill: 'Rust, TypeScript, Tauri, cross-platform CI',
+    evidence: [{ label: 'Vespera HQ', href: '/projects/vespera/' }],
+  },
+  {
+    skill: 'TCP/UDP sockets, HTTP, SMTP',
+    evidence: [{ label: 'UDP game server and network protocols', href: '/projects/#coursework' }],
+  },
+  {
+    skill: 'C on Linux, gdb, strace',
+    evidence: [{ label: 'Operating systems coursework, INSA Lyon' }],
+  },
+];
+---
+
+<Base
+  title="About"
+  description="Miro Järvinen: Technology Management student at the University of Jyväskylä, heading for the European space sector."
+>
+  <div class="wrap">
+    <div class="prose">
+      <h1>About</h1>
+
+      <p>
+        I'm Miro, a second-year Technology Management student (BSc + MSc) at the University of
+        Jyväskylä, Finland, with a computer science core: programming, computer architecture,
+        networks and operating systems. This autumn I'm on Erasmus exchange in INSA Lyon's
+        Telecommunications department, writing C on Linux and building a satellite ground station.
+      </p>
+      <p>
+        I'm heading for the European space sector. Most of what I build sits where software meets
+        hardware: a flight computer simulator, a ground station, and soon the same software running
+        on a microcontroller. Fault detection, isolation and recovery is the area I want to go deep
+        in, and it is my planned bachelor's thesis topic.
+      </p>
+      <p>
+        Before university I did my military service in the Finnish Defence Forces as a reserve
+        officer and led a 50-person command post platoon. An external evaluator rated the platoon
+        4.5/5 in the final field exercise. It taught me to plan carefully and to keep a team working
+        when the plan meets reality.
+      </p>
+      <p>
+        Outside studies I co-develop a desktop app in a four-person venture, and since 2021 I have
+        built and sold more than 20 custom PCs.
+      </p>
+
+      <dl class="facts">
+        <div>
+          <dt class="label">Languages</dt>
+          <dd>Finnish (native), English (fluent), French (beginner)</dd>
+        </div>
+        <div>
+          <dt class="label">Looking for</dt>
+          <dd>A 2027 internship in flight software, ground segment software or embedded systems.</dd>
+        </div>
+      </dl>
+
+      <h2>Skills, with evidence</h2>
+      <p class="hint">Each skill links to the work that shows it.</p>
+      <dl class="skills">
+        {
+          skills.map((s) => (
+            <div>
+              <dt>{s.skill}</dt>
+              <dd>
+                {s.evidence.map((e, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    {e.href ? <a href={url(e.href)}>{e.label}</a> : <span>{e.label}</span>}
+                  </>
+                ))}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <h2>Contact</h2>
+      <ul class="buttons">
+        <li><a class="button" href={`mailto:${site.email}`}>Email</a></li>
+        <li><a class="button" href={site.links.linkedin}>LinkedIn</a></li>
+        <li><a class="button" href={site.links.gitlab}>GitLab</a></li>
+        <li><a class="button" href={site.links.github}>GitHub</a></li>
+        {hasCv && <li><a class="button" href={url('/cv.pdf')}>CV (PDF)</a></li>}
+      </ul>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .facts {
+    margin: 2rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .facts > div,
+  .skills > div {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+    padding: 0.65rem 0;
+  }
+
+  @media (min-width: 40rem) {
+    .facts > div {
+      grid-template-columns: 9rem 1fr;
+      gap: 1rem;
+      align-items: baseline;
+    }
+
+    .skills > div {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+  }
+
+  .facts > div + div,
+  .skills > div + div {
+    border-top: 1px dashed var(--line);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  h2 {
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .hint {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .skills {
+    margin: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .skills dt {
+    font-family: var(--mono);
+    font-size: 0.875rem;
+  }
+
+  .skills dd {
+    font-size: 0.9375rem;
+  }
+</style>
