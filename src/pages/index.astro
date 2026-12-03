@@ -1,7 +1,13 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import { site } from '../site';
 import { url, hasCv } from '../lib/url';
+
+const featured = (await getCollection('projects', ({ data }) => data.featured)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
 ---
 
 <Base>
@@ -24,6 +30,16 @@ import { url, hasCv } from '../lib/url';
         <li><a class="button" href={`mailto:${site.email}`}>Email</a></li>
       </ul>
     </section>
+
+    <section class="featured" aria-labelledby="featured-title">
+      <div class="section-head">
+        <h2 id="featured-title" class="label">Featured projects</h2>
+        <a class="all" href={url('/projects/')}>All projects →</a>
+      </div>
+      <div class="cards">
+        {featured.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </section>
   </div>
 </Base>
 
@@ -42,5 +58,43 @@ import { url, hasCv } from '../lib/url';
   .sub {
     color: var(--muted);
     margin: 0;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-head h2 {
+    margin: 0;
+  }
+
+  .all {
+    font-family: var(--mono);
+    font-size: 0.875rem;
+  }
+
+  /* One column until three fit side by side: never a 2 + 1 row. */
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 36rem) and (max-width: 59.99rem) {
+    .cards {
+      max-width: 36rem;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 </style>
