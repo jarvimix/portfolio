@@ -30,7 +30,7 @@ const compact = projects.filter((p) => !p.data.featured);
       </p>
       <ul class="buttons">
         {hasCv && <li><a class="button primary" href={url('/cv.pdf')} download="Miro_Jarvinen_CV.pdf">CV</a></li>}
-        <li><a class="button" href={site.links.gitlab}>GitLab</a></li>
+        <li><a class="button" href={site.links.github}>GitHub</a></li>
         <li><a class="button" href={site.links.linkedin}>LinkedIn</a></li>
         <li><a class="button" href={`mailto:${site.email}`}>Email</a></li>
       </ul>
@@ -102,7 +102,6 @@ const compact = projects.filter((p) => !p.data.featured);
       <p class="email"><a href={`mailto:${site.email}`}>{site.email}</a></p>
       <ul class="buttons">
         <li><a class="button" href={site.links.linkedin}>LinkedIn</a></li>
-        <li><a class="button" href={site.links.gitlab}>GitLab</a></li>
         <li><a class="button" href={site.links.github}>GitHub</a></li>
         {hasCv && <li><a class="button" href={url('/cv.pdf')} download="Miro_Jarvinen_CV.pdf">CV (PDF)</a></li>}
       </ul>

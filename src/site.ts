@@ -9,7 +9,6 @@ export const site = {
     'Space software student building a CubeSat on-board computer simulator and a LoRa satellite ground station.',
   email: 'miro.jarvinen@hotmail.com',
   links: {
-    gitlab: 'https://gitlab.com/jarvimix',
     github: 'https://github.com/jarvimix',
     linkedin: 'https://www.linkedin.com/in/miro-j%C3%A4rvinen-485a1938a/',
   },
