@@ -29,7 +29,7 @@ const compact = projects.filter((p) => !p.data.featured);
         segment or embedded software.
       </p>
       <ul class="buttons">
-        {hasCv && <li><a class="button primary" href={url('/cv.pdf')}>CV</a></li>}
+        {hasCv && <li><a class="button primary" href={url('/cv.pdf')} download="Miro_Jarvinen_CV.pdf">CV</a></li>}
         <li><a class="button" href={site.links.gitlab}>GitLab</a></li>
         <li><a class="button" href={site.links.linkedin}>LinkedIn</a></li>
         <li><a class="button" href={`mailto:${site.email}`}>Email</a></li>
@@ -104,7 +104,7 @@ const compact = projects.filter((p) => !p.data.featured);
         <li><a class="button" href={site.links.linkedin}>LinkedIn</a></li>
         <li><a class="button" href={site.links.gitlab}>GitLab</a></li>
         <li><a class="button" href={site.links.github}>GitHub</a></li>
-        {hasCv && <li><a class="button" href={url('/cv.pdf')}>CV (PDF)</a></li>}
+        {hasCv && <li><a class="button" href={url('/cv.pdf')} download="Miro_Jarvinen_CV.pdf">CV (PDF)</a></li>}
       </ul>
     </section>
   </div>
