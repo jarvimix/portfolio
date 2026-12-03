@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ObcArchitecture from './ObcArchitecture.astro';
+import GroundStationPath from './GroundStationPath.astro';
+import CbctPipeline from './CbctPipeline.astro';
+
+interface Props {
+  name: NonNullable<CollectionEntry<'projects'>['data']['figure']>;
+}
+
+const { name } = Astro.props;
+---
+
+{name === 'obc-architecture' && <ObcArchitecture />}
+{name === 'ground-station' && <GroundStationPath />}
+{name === 'cbct' && <CbctPipeline />}
