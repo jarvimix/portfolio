@@ -54,10 +54,12 @@ const titleId = `${project.id}-title`;
       </>
     )}
 
-    <p class="code">
-      <span class="label">Code</span>
-      {d.code ? <a href={d.code.href}>{d.code.label}</a> : <span>{d.codeNote ?? 'Not public'}</span>}
-    </p>
+    {(d.code || d.codeNote) && (
+      <p class="code">
+        <span class="label">Code</span>
+        {d.code ? <a href={d.code.href}>{d.code.label}</a> : <span>{d.codeNote}</span>}
+      </p>
+    )}
     <Tags tags={d.tools} label={`${d.title}: tools`} />
   </div>
 
@@ -135,8 +137,12 @@ const titleId = `${project.id}-title`;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.25rem 0.75rem;
-    margin: 1.5rem 0 0.75rem;
+    margin: 1.5rem 0 0;
     font-size: 0.9375rem;
+  }
+
+  .text > :global(.tags) {
+    margin-top: 1rem;
   }
 
   .figure {
