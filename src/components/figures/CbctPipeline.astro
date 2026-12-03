@@ -1,0 +1,56 @@
+---
+// Registration pipeline of the dental CBCT project (Sisalto.md, Projekti 3).
+// The bone mask is marked as my part; the rest is the team's pipeline.
+interface Props {
+  id?: string;
+}
+
+const { id = 'cbct' } = Astro.props;
+const arrow = `${id}-arrow`;
+const end = `url(#${arrow})`;
+
+const steps = [
+  { name: 'CBCT scans', note: '61 volumes · ToothFairy3' },
+  { name: 'Preprocessing', note: 'HU normalisation · 0.9 mm grid' },
+  { name: 'Bone mask', note: 'thresholding + morphology', mine: true },
+  { name: 'Rigid / affine', note: 'initial alignment' },
+  { name: 'B-spline', note: 'deformable registration' },
+  { name: 'Evaluation', note: 'Dice · HD95 · folding' },
+];
+const top = 16;
+const step = 68;
+const h = 52;
+---
+
+<svg class="diagram" viewBox="0 0 480 424" role="img" aria-labelledby={`${id}-title ${id}-desc`}>
+  <title id={`${id}-title`}>Registration pipeline for dental CBCT scans</title>
+  <desc id={`${id}-desc`}>
+    CBCT scans are preprocessed, a bone mask restricts registration to bone, then rigid or affine
+    alignment and B-spline deformable registration follow. Results are evaluated with Dice, HD95
+    and folding. The bone mask is my part of the team project.
+  </desc>
+  <defs>
+    <marker id={arrow} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" class="head"></path>
+    </marker>
+  </defs>
+
+  {
+    steps.map((s, i) => {
+      const y = top + i * step;
+      return (
+        <g>
+          <rect x="90" y={y} width="300" height={h} rx="3" class:list={['box', s.mine && 'key']} />
+          <text x="240" y={y + 22}>{s.name}</text>
+          <text x="240" y={y + 41} class="note">{s.note}</text>
+          {s.mine && (
+            <text x="398" y={y + 31} class="tag">my part</text>
+          )}
+          {i < steps.length - 1 && (
+            <line x1="240" y1={y + h} x2="240" y2={y + step - 2} class="wire" marker-end={end} />
+          )}
+        </g>
+      );
+    })
+  }
+</svg>
