@@ -1,0 +1,29 @@
+# Builds the site and publishes it with GitLab Pages on the default branch.
+# Merge requests only build, so a broken page never goes live.
+image: node:24-alpine
+
+default:
+  cache:
+    key:
+      files: [package-lock.json]
+    paths: [.npm/]
+
+build:
+  stage: build
+  script:
+    - npm ci --cache .npm --prefer-offline
+    - npm run build
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+pages:
+  stage: deploy
+  script:
+    - npm ci --cache .npm --prefer-offline
+    - npm run build
+  pages:
+    publish: dist
+  artifacts:
+    paths: [dist]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
