@@ -15,7 +15,7 @@ const titleId = `${project.id}-title`;
 
 <article class="compact" id={project.id} aria-labelledby={titleId}>
   <p class="meta">{shortPeriod(d.period)}</p>
-  <h3 id={titleId}>{d.title}</h3>
+  <h4 id={titleId}>{d.title}</h4>
   <p class="role">{d.role}</p>
   {d.brief && <p class="brief">{d.brief}</p>}
   {d.result && (
@@ -46,7 +46,7 @@ const titleId = `${project.id}-title`;
     color: var(--muted);
   }
 
-  h3 {
+  h4 {
     margin: 0;
     font-size: 1.25rem;
   }

@@ -1,13 +1,18 @@
 ---
+// One long page: recruiters scroll, they don't click through sub-pages.
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import FeaturedProject from '../components/FeaturedProject.astro';
+import CompactProject from '../components/CompactProject.astro';
+import Timeline from '../components/Timeline.astro';
+import { coursework } from '../data/coursework';
+import { timeline } from '../data/timeline';
 import { site } from '../site';
 import { url, hasCv } from '../lib/url';
 
-const featured = (await getCollection('projects', ({ data }) => data.featured)).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = projects.filter((p) => p.data.featured);
+const compact = projects.filter((p) => !p.data.featured);
 ---
 
 <Base>
@@ -31,14 +36,76 @@ const featured = (await getCollection('projects', ({ data }) => data.featured)).
       </ul>
     </section>
 
-    <section class="featured" aria-labelledby="featured-title">
-      <div class="section-head">
-        <h2 id="featured-title" class="label">Featured projects</h2>
-        <a class="all" href={url('/projects/')}>All projects →</a>
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      {featured.map((project) => <FeaturedProject project={project} />)}
+
+      <h3 class="label subhead">More projects</h3>
+      <div class="compact-grid">
+        {compact.map((project) => <CompactProject project={project} />)}
       </div>
-      <div class="cards">
-        {featured.map((project) => <ProjectCard project={project} />)}
+
+      <h3 class="label subhead" id="coursework">Smaller projects &amp; coursework</h3>
+      <ul class="small">
+        {
+          coursework.map((item) => (
+            <li>
+              <p class="line">
+                <strong>{item.title}:</strong> {item.line}
+                {item.link && (
+                  <>
+                    {' '}
+                    <a href={item.link.href}>{item.link.label}</a>
+                  </>
+                )}
+              </p>
+              <p class="meta">{item.meta}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section id="experience" class="section" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience &amp; education</h2>
+      <Timeline items={timeline} />
+    </section>
+
+    <section id="about" class="section" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <div class="prose">
+        <p>
+          I'm heading for the European space sector. Most of what I build sits where software meets
+          hardware: a flight computer simulator, a ground station, and soon the same software
+          running on a microcontroller. Fault detection, isolation and recovery is the area I want
+          to go deep in, and it is my planned bachelor's thesis topic.
+        </p>
+        <p>
+          Leading a platoon in the Finnish Defence Forces taught me to plan carefully and to keep a
+          team working when the plan meets reality.
+        </p>
+        <dl class="facts">
+          <div>
+            <dt class="label">Languages</dt>
+            <dd>Finnish (native), English (fluent), French (beginner)</dd>
+          </div>
+          <div>
+            <dt class="label">Looking for</dt>
+            <dd>A 2027 internship in flight software, ground segment software or embedded systems.</dd>
+          </div>
+        </dl>
       </div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p class="email"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <ul class="buttons">
+        <li><a class="button" href={site.links.linkedin}>LinkedIn</a></li>
+        <li><a class="button" href={site.links.gitlab}>GitLab</a></li>
+        <li><a class="button" href={site.links.github}>GitHub</a></li>
+        {hasCv && <li><a class="button" href={url('/cv.pdf')}>CV (PDF)</a></li>}
+      </ul>
     </section>
   </div>
 </Base>
@@ -46,7 +113,6 @@ const featured = (await getCollection('projects', ({ data }) => data.featured)).
 <style>
   .hero {
     max-width: 54rem;
-    margin-bottom: 2rem;
   }
 
   .lead {
@@ -60,41 +126,97 @@ const featured = (await getCollection('projects', ({ data }) => data.featured)).
     margin: 0;
   }
 
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    border-top: 1px solid var(--line);
+  .section {
+    margin-top: clamp(3rem, 7vw, 4.5rem);
+    scroll-margin-top: 3.5rem;
+  }
+
+  .section > h2 {
+    margin: 0 0 1.25rem;
     padding-top: 1rem;
-    margin-bottom: 1rem;
+    border-top: 2px solid var(--text);
+    font-size: clamp(1.5rem, 3vw, 1.875rem);
   }
 
-  .section-head h2 {
-    margin: 0;
+  #projects > h2 {
+    margin-bottom: 0;
   }
 
-  .all {
-    font-family: var(--mono);
-    font-size: 0.875rem;
+  .subhead {
+    margin: 2.5rem 0 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 4rem;
   }
 
-  /* One column until three fit side by side: never a 2 + 1 row. */
-  .cards {
+  /* Two even columns on wide screens, one below. */
+  .compact-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 1.25rem;
   }
 
-  @media (min-width: 36rem) and (max-width: 59.99rem) {
-    .cards {
-      max-width: 36rem;
+  @media (min-width: 48rem) {
+    .compact-grid {
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 
-  @media (min-width: 60rem) {
-    .cards {
-      grid-template-columns: repeat(3, 1fr);
+  .small {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-width: var(--prose);
+  }
+
+  .small > li {
+    margin: 0;
+    padding: 0.75rem 0;
+  }
+
+  .small > li + li {
+    border-top: 1px dashed var(--line);
+  }
+
+  .small .line {
+    margin: 0 0 0.2rem;
+  }
+
+  .small .meta {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  .facts {
+    margin: 1.5rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .facts > div {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  @media (min-width: 40rem) {
+    .facts > div {
+      grid-template-columns: 9rem 1fr;
+      gap: 1rem;
+      align-items: baseline;
     }
+  }
+
+  .facts dd {
+    margin: 0;
+  }
+
+  .email {
+    font-family: var(--mono);
+    font-size: clamp(1.0625rem, 2.6vw, 1.375rem);
+    margin: 0 0 0.5rem;
   }
 </style>
