@@ -14,7 +14,16 @@ group: flight-embedded
 featured: true
 order: 2
 codeNote: Private repository
-cover: '868 MHz'
+figure: ground-station
+problem: "Community networks like TinyGS let anyone receive small satellites with a cheap LoRa board, but how much do the antenna and the amplifier actually matter?"
+built:
+  - "A station on a Heltec WiFi LoRa 32 V3 board (ESP32-S3 + SX1262) running TinyGS, listening on 868 MHz to satellites such as ConnectaIoT and KOSAR."
+  - "A quarter-wave ground plane antenna for 869.5 MHz with four radials at 45°, close to 50 Ω without a matching network. The board sits next to it to keep cable loss below 0.5 dB."
+  - "A reproducible data set: every log is stored with the station setup and the orbit data (TLE) valid at the time, so each pass can be checked against prediction."
+results:
+  - { value: "10 ECTS", label: "research project at INSA Lyon" }
+  - { value: "A/B test", label: "antenna × amplifier, by messages, RSSI, SNR and passes" }
+resultsNote: "Measurements are in progress; results follow in January 2027."
 ---
 
 ## The problem
