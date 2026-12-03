@@ -99,11 +99,12 @@ const compact = projects.filter((p) => !p.data.featured);
 
     <section id="contact" class="section" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact</h2>
-      <p class="email"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p>The quickest way to reach me is email.</p>
       <ul class="buttons">
+        <li><a class="button primary" href={`mailto:${site.email}`}>Email</a></li>
         <li><a class="button" href={site.links.linkedin}>LinkedIn</a></li>
         <li><a class="button" href={site.links.github}>GitHub</a></li>
-        {hasCv && <li><a class="button" href={url('/cv.pdf')} download="Miro_Jarvinen_CV.pdf">CV (PDF)</a></li>}
+        {hasCv && <li><a class="button" href={url('/cv.pdf')} download="Miro_Jarvinen_CV.pdf">CV</a></li>}
       </ul>
     </section>
   </div>
@@ -211,11 +212,5 @@ const compact = projects.filter((p) => !p.data.featured);
 
   .facts dd {
     margin: 0;
-  }
-
-  .email {
-    font-family: var(--mono);
-    font-size: clamp(1.0625rem, 2.6vw, 1.375rem);
-    margin: 0 0 0.5rem;
   }
 </style>
