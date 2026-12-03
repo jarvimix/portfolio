@@ -13,7 +13,7 @@ export const timeline: TimelineItem[] = [
     period: 'Sep 2026 – Jan 2027',
     title: 'INSA Lyon, France',
     kind: 'Education',
-    text: 'Erasmus exchange in the Telecommunications department: operating systems (C on Linux), assembly, signal and image processing, and a research project building a satellite ground station.',
+    text: 'Erasmus exchange in the Telecommunications department: operating systems (C on Linux), assembly, signal and image processing, transmission lines and RF, and a research project building a satellite ground station.',
   },
   {
     period: '2026 – present',
