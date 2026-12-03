@@ -1,0 +1,129 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectCover from './ProjectCover.astro';
+import StatusBadge from './StatusBadge.astro';
+import Tags from './Tags.astro';
+import { url, shortPeriod } from '../lib/url';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const d = project.data;
+const href = url(`/projects/${project.id}/`);
+const titleId = `card-${project.id}`;
+---
+
+<article class="card" aria-labelledby={titleId}>
+  <ProjectCover figure={d.figure} cover={d.cover} id={project.id} />
+  <div class="body">
+    <div class="meta">
+      <StatusBadge status={d.status} />
+      <span class="period">{shortPeriod(d.period)}</span>
+    </div>
+    <h3 id={titleId}><a href={href}>{d.title}</a></h3>
+    <p class="line">{d.cardLine ?? d.summary}</p>
+    {
+      d.metrics.length > 0 && (
+        <ul class="numbers" aria-label="Key numbers">
+          {d.metrics.map((m) => (
+            <li>{m}</li>
+          ))}
+        </ul>
+      )
+    }
+    <Tags tags={d.tags} />
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .card:hover,
+  .card:focus-within {
+    border-color: var(--line-strong);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1rem 1.1rem 1.15rem;
+    flex: 1;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .period {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+
+  h3 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  /* Whole card is clickable through the title link. */
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .card:hover h3 a {
+    color: var(--accent);
+  }
+
+  .line {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--muted);
+    flex: 1;
+  }
+
+  /* Spec tiles: one even row, every tile the same width. */
+  .numbers {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .numbers li {
+    margin: 0;
+    padding: 0.4rem 0.55rem;
+  }
+
+  .numbers li + li {
+    border-left: 1px solid var(--line);
+  }
+</style>

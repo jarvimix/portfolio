@@ -1,0 +1,51 @@
+---
+// Card cover: the project's figure if it has one, otherwise a calm typographic
+// cover on a faint grid (no empty grey boxes while photos are pending).
+import ObcArchitecture from './figures/ObcArchitecture.astro';
+
+interface Props {
+  figure?: 'obc-architecture';
+  cover?: string;
+  id: string;
+}
+
+const { figure, cover, id } = Astro.props;
+---
+
+<div class="cover" aria-hidden="true">
+  {figure === 'obc-architecture' && <ObcArchitecture id={`${id}-fig`} />}
+  {!figure && cover && <span class="cover-text">{cover}</span>}
+</div>
+
+<style>
+  .cover {
+    aspect-ratio: 5 / 2;
+    display: grid;
+    place-items: center;
+    padding: 0.5rem 0.75rem;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 20px 20px;
+    border-bottom: 1px solid var(--line);
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* The figure scales to the cover height instead of stretching the card. */
+  .cover :global(svg) {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+  }
+
+  .cover-text {
+    font-family: var(--mono);
+    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    text-align: center;
+  }
+</style>

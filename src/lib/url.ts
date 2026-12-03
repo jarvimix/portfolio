@@ -11,3 +11,10 @@ export function url(path: string): string {
 /** The CV button appears only once public/cv.pdf exists (checked at build time). */
 export const hasCv = existsSync(join(process.cwd(), 'public', 'cv.pdf'));
 
+/** "September 2026 – January 2027" → "Sep 2026 – Jan 2027" for compact cards. */
+export function shortPeriod(period: string): string {
+  return period.replace(
+    /\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/g,
+    (m) => m.slice(0, 3),
+  );
+}
