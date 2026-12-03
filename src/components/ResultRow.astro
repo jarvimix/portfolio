@@ -1,0 +1,69 @@
+---
+// Result row: value (never wraps) over a short label. Rows are always even:
+// 2 and 4 results sit in two columns, 3 in one row when there is room.
+interface Props {
+  results: { value: string; label: string }[];
+  label?: string;
+}
+
+const { results, label = 'Results' } = Astro.props;
+---
+
+<dl class:list={['results', `n-${results.length}`]} aria-label={label}>
+  {
+    results.map((r) => (
+      <div>
+        <dt>{r.label}</dt>
+        <dd>{r.value}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .results {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    margin: 0;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .n-2,
+  .n-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 30rem) {
+    .n-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .results > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.2rem;
+    padding: 0.8rem 0.9rem;
+    background: var(--surface);
+  }
+
+  dd {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: clamp(1rem, 3.4vw, 1.25rem);
+    font-weight: 500;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  dt {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+</style>
