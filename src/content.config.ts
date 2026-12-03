@@ -40,6 +40,8 @@ const projects = defineCollection({
     problem: z.string().optional(),
     /** Three short points: what I built. */
     built: z.array(z.string()).optional(),
+    /** Heading for those points, e.g. "What I did" in a team project. */
+    builtLabel: z.string().default('What I built'),
     /** Result row: number or short fact, and what it means. */
     results: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
     /** One line under the result row, e.g. when results are still pending. */
