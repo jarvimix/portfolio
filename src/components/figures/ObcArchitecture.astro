@@ -1,0 +1,133 @@
+---
+// Simplified architecture of the CubeSat OBC simulator (Sisalto.md, Projekti 1).
+// Inline SVG so it follows the light/dark theme through CSS variables.
+interface Props {
+  /** Unique prefix for ids when the figure appears more than once on a page. */
+  id?: string;
+}
+
+const { id = 'obc' } = Astro.props;
+const arrow = `${id}-arrow`;
+---
+
+<svg
+  class="obc"
+  viewBox="0 0 720 360"
+  role="img"
+  aria-labelledby={`${id}-title ${id}-desc`}
+>
+  <title id={`${id}-title`}>Architecture of the CubeSat on-board computer simulator</title>
+  <desc id={`${id}-desc`}>
+    The text assembler turns assembly into a program. The scheduler runs CPU tasks on the
+    processor. The processor reaches RAM, ROM and memory-mapped I/O through one memory bus, and
+    the temperature sensor sits behind memory-mapped I/O.
+  </desc>
+  <defs>
+    <marker id={arrow} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" class="head"></path>
+    </marker>
+  </defs>
+
+  <!-- Row 1: tooling and scheduling -->
+  <rect x="20" y="24" width="150" height="48" rx="3" class="box"></rect>
+  <text x="95" y="53" class="name">TextAssembler</text>
+
+  <rect x="210" y="24" width="120" height="48" rx="3" class="box artifact"></rect>
+  <text x="270" y="53" class="name muted">program</text>
+
+  <rect x="390" y="24" width="130" height="48" rx="3" class="box"></rect>
+  <text x="455" y="53" class="name">Scheduler</text>
+
+  <rect x="560" y="24" width="140" height="48" rx="3" class="box"></rect>
+  <text x="630" y="53" class="name">CpuTask</text>
+
+  <line x1="170" y1="48" x2="208" y2="48" class="wire" marker-end={`url(#${arrow})`}></line>
+  <line x1="520" y1="48" x2="558" y2="48" class="wire" marker-end={`url(#${arrow})`}></line>
+  <path d="M270 72 V100 H350 V128" class="wire" marker-end={`url(#${arrow})`}></path>
+  <path d="M630 72 V100 H410 V128" class="wire" marker-end={`url(#${arrow})`}></path>
+
+  <!-- Row 2: processor -->
+  <rect x="300" y="130" width="160" height="56" rx="3" class="box key"></rect>
+  <text x="380" y="154" class="name">CPU</text>
+  <text x="380" y="174" class="note">11 instructions · 8 × 32-bit</text>
+
+  <line x1="380" y1="188" x2="380" y2="234" class="wire" marker-start={`url(#${arrow})`} marker-end={`url(#${arrow})`}></line>
+
+  <!-- Row 3: memory bus -->
+  <rect x="120" y="236" width="420" height="100" rx="3" class="box bus"></rect>
+  <text x="136" y="258" class="name start">MemoryBus</text>
+
+  <rect x="140" y="272" width="116" height="48" rx="3" class="box"></rect>
+  <text x="198" y="301" class="name">RAM</text>
+  <rect x="272" y="272" width="116" height="48" rx="3" class="box"></rect>
+  <text x="330" y="301" class="name">ROM</text>
+  <rect x="404" y="272" width="116" height="48" rx="3" class="box"></rect>
+  <text x="462" y="301" class="name">MMIO</text>
+
+  <line x1="522" y1="296" x2="566" y2="296" class="wire" marker-start={`url(#${arrow})`} marker-end={`url(#${arrow})`}></line>
+
+  <rect x="568" y="272" width="140" height="48" rx="3" class="box"></rect>
+  <text x="638" y="292" class="name">Temperature</text>
+  <text x="638" y="310" class="name">Sensor</text>
+</svg>
+
+<style>
+  .obc {
+    width: 100%;
+    height: auto;
+    font-family: var(--mono);
+  }
+
+  .box {
+    fill: var(--surface);
+    stroke: var(--line-strong);
+    stroke-width: 1.25;
+  }
+
+  .box.key {
+    stroke: var(--accent);
+    stroke-width: 1.75;
+  }
+
+  .box.bus {
+    fill: var(--bg);
+    stroke-dasharray: none;
+  }
+
+  .box.artifact {
+    stroke-dasharray: 4 3;
+  }
+
+  .wire {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.25;
+  }
+
+  .head {
+    fill: var(--muted);
+  }
+
+  text {
+    fill: var(--text);
+    text-anchor: middle;
+    font-size: 14px;
+  }
+
+  .name.start {
+    text-anchor: start;
+    font-size: 12px;
+    fill: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .muted {
+    fill: var(--muted);
+  }
+
+  .note {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    fill: var(--muted);
+  }
+</style>
