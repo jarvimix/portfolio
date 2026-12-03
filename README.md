@@ -1,7 +1,8 @@
 # Portfolio: Miro Järvinen
 
 Personal portfolio for a 2027 internship in flight, ground segment or embedded software.
-Static site built with [Astro](https://astro.build), published with GitLab Pages.
+Static site built with [Astro](https://astro.build), published with GitHub Pages at
+https://mirojarvinen.com.
 
 ## Run it
 
@@ -46,6 +47,10 @@ about, contact. A sticky menu jumps to the sections. There are no sub-pages.
 
 ## Publishing
 
-`.gitlab-ci.yml` builds on merge requests and publishes `dist/` to GitLab Pages from the default
-branch. The site is served from the root of https://mirojarvinen.com (`site` in
-`astro.config.mjs`); point the domain to GitLab Pages in the project's Pages settings.
+`.github/workflows/deploy.yml` type checks, builds and publishes `dist/` to GitHub Pages on every
+push to `main` (withastro/action + actions/deploy-pages). The site is served from the root of
+https://mirojarvinen.com (`site` in `astro.config.mjs`, domain in `public/CNAME`).
+
+One-time setup in the GitHub repo: Settings → Pages → Source: GitHub Actions, and custom domain
+`mirojarvinen.com` with HTTPS enforced. DNS: apex A/AAAA records to GitHub Pages, or `www` as a
+CNAME to `jarvimix.github.io`.
