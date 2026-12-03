@@ -5,7 +5,7 @@ role: Solo project
 featured: true
 order: 1
 tools: ['C#', '.NET 9', 'xUnit', 'Architecture Decision Records']
-code: { label: 'gitlab.com/jarvimix/jarvimix-project', href: 'https://gitlab.com/jarvimix/jarvimix-project' }
+code: { label: 'github.com/jarvimix/cubesat-obc-simulator', href: 'https://github.com/jarvimix/cubesat-obc-simulator' }
 figure: obc-architecture
 problem: "A satellite's on-board computer has to behave the same way every time, because nobody can reach it once it is in orbit."
 built:
