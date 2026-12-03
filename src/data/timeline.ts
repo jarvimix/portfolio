@@ -37,6 +37,6 @@ export const timeline: TimelineItem[] = [
     period: '2021 – present',
     title: 'PC building and sales',
     kind: 'Experience',
-    text: 'Built and sold more than 20 custom PCs, from sourcing and pricing to assembly and testing. Registered as a sole proprietorship in 2026.',
+    text: 'Built and sold more than 20 custom PCs. Registered as a sole proprietorship in 2026.',
   },
 ];
