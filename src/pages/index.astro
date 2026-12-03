@@ -1,16 +1,46 @@
 ---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+import { url, hasCv } from '../lib/url';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">{site.name}</h1>
+      <p class="lead">
+        I build space software: an on-board computer simulator for a small satellite and a LoRa
+        ground station that listens to satellites in low Earth orbit.
+      </p>
+      <p class="sub">
+        Technology Management student (BSc + MSc) at the University of Jyväskylä, Finland,
+        currently on exchange at INSA Lyon. Looking for a 2027 internship in flight, ground
+        segment or embedded software.
+      </p>
+      <ul class="buttons">
+        {hasCv && <li><a class="button primary" href={url('/cv.pdf')}>CV</a></li>}
+        <li><a class="button" href={site.links.gitlab}>GitLab</a></li>
+        <li><a class="button" href={site.links.linkedin}>LinkedIn</a></li>
+        <li><a class="button" href={`mailto:${site.email}`}>Email</a></li>
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .hero {
+    max-width: 54rem;
+    margin-bottom: 2rem;
+  }
+
+  .lead {
+    font-size: clamp(1.125rem, 2.2vw, 1.3125rem);
+    line-height: 1.5;
+    margin-bottom: 0.75rem;
+  }
+
+  .sub {
+    color: var(--muted);
+    margin: 0;
+  }
+</style>
