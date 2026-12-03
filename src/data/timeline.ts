@@ -25,7 +25,7 @@ export const timeline: TimelineItem[] = [
     period: '2025 – present',
     title: 'University of Jyväskylä, Finland',
     kind: 'Education',
-    text: 'BSc + MSc in Technology Management with a computer science core: programming, computer architecture, networks and operating systems.',
+    text: 'BSc + MSc in Technology Management with a computer science core: programming, computer architecture, networks and operating systems. GPA 4.5/5.',
   },
   {
     period: 'Nov 2024 – Jun 2025',
