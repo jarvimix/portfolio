@@ -52,13 +52,13 @@ const compact = projects.filter((p) => !p.data.featured);
             <li>
               <p class="line">
                 <strong>{item.title}:</strong> {item.line}
-                {item.link && (
-                  <>
-                    {' '}
-                    <a href={item.link.href}>{item.link.label}</a>
-                  </>
-                )}
               </p>
+              {item.link && (
+                <p class="code">
+                  <span class="label">Code</span>
+                  <a href={item.link.href}>{item.link.label}</a>
+                </p>
+              )}
               <p class="meta">{item.meta}</p>
             </li>
           ))
@@ -115,6 +115,44 @@ const compact = projects.filter((p) => !p.data.featured);
 <style>
   .hero {
     max-width: 54rem;
+  }
+
+  /*
+   * The name is already this page's heading, so the top bar shows it only after the
+   * heading has scrolled under the bar. CSS only (scroll-driven), no JavaScript and no
+   * motion: the name switches on in one step. Browsers without support always show it.
+   * These styles load on the home page only, so other pages keep the name in the bar.
+   */
+  @supports (animation-timeline: view()) {
+    :global(body) {
+      timeline-scope: --hero;
+    }
+
+    #hero-title {
+      view-timeline: --hero block;
+      /* Top inset = height of the sticky bar, so "out of view" means under the bar. */
+      view-timeline-inset: 3.5rem 0;
+    }
+
+    :global(.brand) {
+      animation: brand-reveal step-end both;
+    }
+
+    /* Separate, more specific rule: the CSS minifier would otherwise fold the timeline
+       into the animation shorthand, which browsers do not parse yet. */
+    :global(.site-header .brand) {
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+    }
+  }
+
+  @keyframes brand-reveal {
+    from {
+      visibility: hidden;
+    }
+    to {
+      visibility: visible;
+    }
   }
 
   .lead {
@@ -182,6 +220,16 @@ const compact = projects.filter((p) => !p.data.featured);
 
   .small .line {
     margin: 0 0 0.2rem;
+  }
+
+  /* Same "Code" row as in the featured projects, sized for the list. */
+  .small .code {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    margin: 0.5rem 0 0.35rem;
+    font-size: 0.9375rem;
   }
 
   .small .meta {

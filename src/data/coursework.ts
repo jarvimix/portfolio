@@ -18,7 +18,7 @@ export const coursework: SmallProject[] = [
     title: 'UDP game server and client',
     line: 'protocol state machines that acknowledge every message, resend rejected ones and stop cleanly on timeouts.',
     meta: 'C#',
-    link: { label: 'GitHub', href: 'https://github.com/jarvimix/pelipalvelin' },
+    link: { label: 'github.com/jarvimix/pelipalvelin', href: 'https://github.com/jarvimix/pelipalvelin' },
   },
   {
     title: 'Network protocols',
