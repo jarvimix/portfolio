@@ -37,7 +37,7 @@ about, contact. A sticky menu jumps to the sections. There are no sub-pages.
 
 1. Numbers and claims come only from `Tyonhaku/03_Projektit.md` in the vault. When a number changes,
    update it there first, then here, then the CV and LinkedIn.
-2. No links to private repositories (ground station before approval, Vespera, sports analytics).
+2. No links to private repositories (Vespera, sports analytics). The ground station repository is public since December 2026.
 3. No phone number on the site; it belongs only in the CV PDF.
 4. Team projects state my own part and mention the team.
 5. Defence Forces: general level only.

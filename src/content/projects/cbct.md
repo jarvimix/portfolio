@@ -1,6 +1,6 @@
 ---
 title: Dental CBCT Image Registration
-period: November 2026 – January 2027
+period: November – December 2026
 role: 'INSA Lyon, team of 3. My part: the bone-focused mask and the ablation study around it'
 featured: true
 order: 3

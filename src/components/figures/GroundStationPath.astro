@@ -1,6 +1,6 @@
 ---
 // Signal path of the LoRa ground station (Sisalto.md, Projekti 2).
-// Facts: 03_Projektit.md (board, radio, antenna, cable loss).
+// Facts: 03_Projektit.md (board, radio, antenna, SWR).
 interface Props {
   id?: string;
 }
@@ -14,7 +14,7 @@ const end = `url(#${arrow})`;
   <title id={`${id}-title`}>Signal path of the LoRa ground station</title>
   <desc id={`${id}-desc`}>
     A satellite in low Earth orbit transmits LoRa packets in the 868&nbsp;MHz band. A quarter-wave
-    ground plane antenna for 869.5&nbsp;MHz receives them, a short cable keeps loss below 0.5&nbsp;dB, and a
+    ground plane antenna, tuned to an SWR of 1.3 at 868&nbsp;MHz, receives them, and a
     Heltec WiFi LoRa 32 V3 board with an ESP32-S3 and an SX1262 radio decodes them and reports to
     the TinyGS network.
   </desc>
@@ -33,10 +33,10 @@ const end = `url(#${arrow})`;
 
   <rect x="90" y="112" width="300" height="56" rx="3" class="box key"></rect>
   <text x="240" y="136">Antenna</text>
-  <text x="240" y="156" class="note">¼λ ground plane · 869.5&nbsp;MHz · ≈ 50&nbsp;Ω</text>
+  <text x="240" y="156" class="note">¼λ ground plane · SWR 1.3 at 868&nbsp;MHz</text>
 
   <line x1="240" y1="168" x2="240" y2="206" class="wire" marker-end={end}></line>
-  <text x="252" y="192" class="edge-label">cable loss &lt; 0.5&nbsp;dB</text>
+  <text x="252" y="192" class="edge-label">coaxial cable</text>
 
   <rect x="90" y="208" width="300" height="56" rx="3" class="box"></rect>
   <text x="240" y="232">Heltec WiFi LoRa 32 V3</text>
